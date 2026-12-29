@@ -17,6 +17,13 @@ export const contactFields = z.object({
     .regex(/^[^\r\n]*$/),
   sporocilo: z.string().trim().min(1).max(4000),
   namen: z.string().trim().max(200).optional(),
+  telefon: z
+    .string()
+    .trim()
+    .min(1)
+    .max(40)
+    .regex(/^[^\r\n\x00-\x1f]*$/),
+  soglasje: z.literal(true),
   website: z.string().max(200).optional(),
   requestId: z.string().uuid(),
 });
@@ -43,7 +50,7 @@ export async function sendContactEmail(input: z.infer<typeof contactFields>) {
       to: [CONTACT_RECIPIENT],
       reply_to: input.email,
       subject: "Novo povpraševanje — petravajs.com",
-      text: `Novo povpraševanje prek petravajs.com\n\nIme: ${input.ime}\nE-naslov: ${input.email}\n${input.namen ? `Namen: ${input.namen}\n` : ""}\nSporočilo:\n${input.sporocilo}\n\nZa odgovor uporabite Odgovori (Reply).`,
+      text: `Novo povpraševanje prek petravajs.com\n\nIme: ${input.ime}\nE-naslov: ${input.email}\nTelefon: ${input.telefon}\n${input.namen ? `Namen: ${input.namen}\n` : ""}\nRazlog:\n${input.sporocilo}\n\nObiskovalec je potrdil uporabo podatkov izključno za odgovor na sporočilo.\n\nZa odgovor uporabite Odgovori (Reply).`,
     }),
     signal: AbortSignal.timeout(20000),
   });

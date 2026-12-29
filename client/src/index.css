@@ -421,3 +421,77 @@
     }
   }
 }
+
+
+.booking-dialog {
+  width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: clamp(1.25rem, 5vw, 2rem);
+  overflow-y: auto;
+  color: #3a3a3a;
+  background: #faf8f5;
+  border: 1px solid #e0d4c8;
+  border-radius: 2px;
+}
+
+.booking-dialog::backdrop {
+  background: rgb(25 34 27 / 55%);
+}
+
+.booking-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.booking-heading .section-title {
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  margin-bottom: 0.75rem;
+}
+
+.booking-heading button {
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.booking-dialog form,
+.booking-dialog label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.booking-dialog form {
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.booking-dialog input:not([type="checkbox"]),
+.booking-dialog textarea {
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #b5a99d;
+  border-radius: 2px;
+  background: #fff;
+}
+
+.booking-dialog .booking-consent {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.6rem;
+}
+
+.booking-consent input {
+  margin-top: 0.3rem;
+}
+
+.booking-dialog .btn-sage {
+  justify-self: start;
+}
+
+.booking-dialog fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: .85rem; min-width: 0; }
+.booking-dialog .booking-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.booking-dialog input:focus-visible, .booking-dialog textarea:focus-visible, .booking-dialog button:focus-visible { outline: 2px solid #3D5240; outline-offset: 3px; }
+.booking-dialog button:disabled { opacity: .65; cursor: wait; }

@@ -17,11 +17,11 @@
  */
 
 import { useState, useEffect, useRef } from "react";
-import { InquiryForm } from "@/components/InquiryForm";
+import { BookingDialog } from "@/components/BookingDialog";
 
 // ─── Navigation ──────────────────────────────────────────────────────────────
 
-function Navigation() {
+function Navigation({ onBooking }: { onBooking: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -37,6 +37,7 @@ function Navigation() {
     { label: "Psihoterapija", href: "#komu" },
     { label: "Kako poteka", href: "#kako-poteka" },
     { label: "Cenik", href: "#cenik" },
+    { label: "Knjige, ki odpirajo vprašanja", href: "#knjige" },
     { label: "Kontakt", href: "#kontakt" },
   ];
 
@@ -147,9 +148,9 @@ function Navigation() {
               {link.label}
             </a>
           ))}
-          <a href="#kontakt" className="btn-sage" style={{ padding: "0.6rem 1.4rem", fontSize: "0.75rem" }}>
-            Naroči se
-          </a>
+          <button type="button" onClick={onBooking} className="btn-sage" style={{ padding: "0.6rem 1.4rem", fontSize: "0.75rem" }}>
+            Poveži se
+          </button>
         </div>
 
         {/* Mobile hamburger */}
@@ -217,19 +218,22 @@ function Navigation() {
               {link.label}
             </a>
           ))}
-          <a
-            href="#kontakt"
+          <button
+            type="button"
             className="btn-sage"
-            onClick={() => setMenuOpen(false)}
+            onClick={() => {
+              setMenuOpen(false);
+              onBooking();
+            }}
             style={{ textAlign: "center", marginTop: "0.5rem" }}
           >
-            Naroči se
-          </a>
+            Poveži se
+          </button>
         </div>
       )}
 
       <style>{`
-        @media (max-width: 768px) {
+        @media (max-width: 1050px) {
           .desktop-nav { display: none !important; }
           .mobile-menu-btn { display: flex !important; }
         }
@@ -421,38 +425,11 @@ function PoslanstvoSection() {
         ref={ref}
         className="fade-in-up poslanstvo-grid"
         style={{
-          maxWidth: "1200px",
+          maxWidth: "800px",
           margin: "0 auto",
           padding: "0 3rem",
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "5rem",
-          alignItems: "center",
         }}
         >
-        {/* Photo — on mobile appears below text via CSS order */}
-        <div className="poslanstvo-photo" style={{
-          position: "relative",
-          borderRadius: "2px",
-          overflow: "hidden",
-          aspectRatio: "2/3",
-          width: "100%",
-        }}>
-          <img
-            src="/manus-storage/petra-foto2_6bea705e.jpg"
-            alt="Petra Vajs — psihoterapevtka v stolu"
-            style={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: "center 20%",
-              display: "block",
-            }}
-          />
-        </div>
-
         {/* Text */}
         <div className="poslanstvo-text">
           <p className="section-label">Poslanstvo</p>
@@ -489,15 +466,7 @@ function PoslanstvoSection() {
       <style>{`
         @media (max-width: 768px) {
           .poslanstvo-grid {
-            grid-template-columns: 1fr !important;
             padding: 0 1.5rem !important;
-            gap: 2.5rem !important;
-          }
-          .poslanstvo-text {
-            order: 1;
-          }
-          .poslanstvo-photo {
-            order: 2;
           }
         }
       `}</style>
@@ -714,7 +683,7 @@ function MojaPotSection() {
             width: "100%",
           }}>
             <img
-              src="/manus-storage/petra-foto3_94c37d70.jpg"
+              src="/manus-storage/petra-moja-pot.jpg"
               alt="Petra Vajs — o meni"
               style={{
                 position: "absolute",
@@ -1223,83 +1192,124 @@ function FAQSection() {
   );
 }
 
+function KnjigeSection() {
+  const ref = useFadeIn();
+
+  return (
+    <section
+      id="knjige"
+      style={{ backgroundColor: "#F5F0E9", padding: "7rem 0" }}
+    >
+      <div ref={ref} className="fade-in-up" style={{ maxWidth: "800px", margin: "0 auto", padding: "0 1.5rem", lineHeight: 1.9 }}>
+        <h2 className="section-title">Knjige, ki odpirajo vprašanja</h2>
+        <p>Verjamem, da lahko knjige ponudijo drugačen pogled na naše doživljanje, odnose in življenjske izzive. Nekatere nas vzpodbudijo k razmišljanju, druge nam pomagajo bolje razumeti nas same ali nam preprosto ponudijo občutek, da v svojih izkušnjah nismo sami.</p>
+        <p style={{ marginTop: "1rem" }}>Z vami delim nekaj knjižnih priporočil, ki so se me dotaknila.</p>
+        <ul style={{ listStyle: "disc", paddingLeft: "1.5rem", margin: "1.5rem 0" }}>
+          <li><strong>Polnočna knjižnica (M. Haig):</strong> odpira vprašanja življenjskih odločitev, depresivnega doživljanja in možnosti za nov začetek;</li>
+          <li><strong>Sidharta (H. Hesse):</strong> knjiga govori o iskanju sebe, notranjem nemiru in življenjski poti;</li>
+          <li><strong>Ko telo reče ne (Gabor Mate):</strong> knjiga o čustvih, stresu, potlačevanju potreb in povezavi med telesom in psihičnim doživljanjem;</li>
+          <li><strong>Morda pa se moraš z nekom pogovoriti (L. Gottlieb):</strong> topla in iskrena knjiga o terapevtskem odnosu, izgubi, strahu, spremembah in ranjljivosti;</li>
+          <li><strong>Darovi nepopolnosti (B. Brown):</strong> o borbi s sramom, občutkom manjvrednosti, perfekcionizmom in potrebo po sprejetosti.</li>
+        </ul>
+        <p>Knjige <strong>so</strong> zgolj priporočilo za razmislek in podporo, <strong>niso</strong> nadomestilo za strokovno pomoč.</p>
+        <p>Vsebina je lahko za nekatere bralce čustveno zahtevna in obremenjujoča.</p>
+      </div>
+    </section>
+  );
+}
+
 // ─── Kontakt ──────────────────────────────────────────────────────────────────
 
-function KontaktSection() {
+function KontaktSection({ onBooking }: { onBooking: () => void }) {
   const ref = useFadeIn();
 
   return (
     <section
       id="kontakt"
-      style={{
-        backgroundColor: "#FAF8F5",
-        padding: "7rem 0",
-      }}
+      className="section-white"
+      style={{ padding: "clamp(4rem, 8vw, 7rem) 0" }}
     >
-      <div
-        ref={ref}
-        className="fade-in-up kontakt-grid"
-        style={{
-          maxWidth: "1200px",
-          margin: "0 auto",
-          padding: "0 3rem",
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "5rem",
-          alignItems: "start",
-        }}
-      >
-        {/* Left: Info */}
-        <div>
+      <div ref={ref} className="fade-in-up kontakt-grid">
+        <div className="kontakt-povabilo">
           <p className="section-label">Stopite v stik</p>
           <h2 className="section-title">Kontakt</h2>
-
-          <p style={{ lineHeight: 1.9, color: "#3A3A3A", marginBottom: "2.5rem" }}>
-            Veselim se srečanja z vami. Pišite mi ali pokličite — skupaj bomo
+          <p className="kontakt-uvod">
+            Veselim se srečanja z vami. Pišite mi — skupaj bomo
             poiskali pravi termin za vas.
           </p>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-            <div>
-              <p className="section-label" style={{ marginBottom: "0.3rem" }}>Ambulanta</p>
-              <p style={{ color: "#3A3A3A", lineHeight: 1.7 }}>
-                Ambulanta Sigmund Freud Inštitut<br />
-                Trubarjeva cesta 65<br />
-                1000 Ljubljana
-              </p>
-            </div>
-
-            <div>
-              <p className="section-label" style={{ marginBottom: "0.3rem" }}>E-naslov</p>
-              <a
-                href="mailto:petravajs@gmail.com"
-                style={{ color: "#3D5240", textDecoration: "none", lineHeight: 1.7 }}
-              >
-                petravajs@gmail.com
-              </a>
-            </div>
-
-            <div>
-              <p className="section-label" style={{ marginBottom: "0.3rem" }}>Telefon</p>
-              <a
-                href="tel:+38651382484"
-                style={{ color: "#3D5240", textDecoration: "none" }}
-              >
-                051 382 484
-              </a>
-            </div>
-          </div>
+          <p className="kontakt-uvod">
+            Za naročilo na termin me kontaktirajte preko spletne strani.
+          </p>
+          <button type="button" className="btn-sage" onClick={onBooking}>
+            Poveži se
+          </button>
         </div>
 
-        <InquiryForm />
+        <dl className="kontakt-podatki">
+          <div>
+            <dt className="section-label">Ambulanta</dt>
+            <dd>
+              Sigmund Freud inštitut<br />
+              Trubarjeva cesta 65<br />
+              1000 Ljubljana
+            </dd>
+          </div>
+          <div>
+            <dt className="section-label">On-line</dt>
+            <dd>Terapije izvajam tudi preko spleta.</dd>
+          </div>
+          <div>
+            <dt className="section-label">E-naslov</dt>
+            <dd><a href="mailto:petravajs@gmail.com">petravajs@gmail.com</a></dd>
+          </div>
+        </dl>
       </div>
 
       <style>{`
+        .kontakt-grid {
+          max-width: 1080px;
+          margin: 0 auto;
+          padding-inline: clamp(1.5rem, 4vw, 3rem);
+          text-align: center;
+        }
+        .kontakt-povabilo {
+          max-width: 34rem;
+          margin-inline: auto;
+        }
+        .kontakt-povabilo .section-title::after {
+          margin-inline: auto;
+        }
+        .kontakt-povabilo .kontakt-uvod {
+          margin: 0 0 1.5rem;
+          line-height: 1.85;
+          text-align: center;
+          hyphens: none;
+          text-wrap: balance;
+          color: #3A3A3A;
+        }
+        .kontakt-podatki {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 1.75rem;
+          margin: clamp(3rem, 5vw, 4.5rem) 0 0;
+        }
+        .kontakt-podatki dt {
+          margin-bottom: 0.45rem;
+        }
+        .kontakt-podatki dd {
+          margin: 0;
+          color: #3A3A3A;
+          line-height: 1.7;
+        }
+        .kontakt-podatki a {
+          color: #3D5240;
+          text-decoration: underline;
+          text-decoration-color: #9E8E7A;
+          text-underline-offset: 0.22em;
+        }
         @media (max-width: 768px) {
-          .kontakt-grid {
-            grid-template-columns: 1fr !important;
-            padding: 0 1.5rem !important;
-            gap: 3rem !important;
+          .kontakt-podatki {
+            grid-template-columns: minmax(0, 1fr);
           }
         }
       `}</style>
@@ -1328,31 +1338,28 @@ function Footer() {
         flexWrap: "wrap",
         gap: "1.5rem",
       }}>
-        <div>
-          <p style={{
-            color: "#FAF8F5",
-            fontFamily: "'Gadugi', 'Trebuchet MS', sans-serif",
-            fontSize: "1rem",
-            letterSpacing: "0.08em",
+        <div style={{ textAlign: "center" }}>
+          <div style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "baseline",
+            flexWrap: "wrap",
+            gap: "0.25rem 1rem",
             marginBottom: "0.3rem",
           }}>
-            PETRA VAJS
-          </p>
-          <p style={{
-            color: "#9E8E7A",
-            fontSize: "0.8rem",
-            letterSpacing: "0.1em",
-            textTransform: "uppercase",
-          }}>
-            Psihoterapija in svetovanje
-          </p>
-        </div>
-
-        <div style={{ textAlign: "center" }}>
-          <p style={{ fontSize: "0.85rem", color: "#9E8E7A", lineHeight: 1.7 }}>
-            Ambulanta Sigmund Freud Inštitut<br />
-            Trubarjeva cesta 65, 1000 Ljubljana
-          </p>
+            <span style={{ color: "#FAF8F5", fontSize: "1rem", letterSpacing: "0.08em" }}>
+              PETRA VAJS
+            </span>
+            <span style={{ color: "#C8B9A8", fontSize: "0.8rem", letterSpacing: "0.1em", textTransform: "uppercase" }}>
+              Psihoterapija
+            </span>
+          </div>
+          <a
+            href="mailto:petravajs@gmail.com"
+            style={{ color: "#FAF8F5", fontSize: "0.85rem", textDecoration: "underline", textUnderlineOffset: "0.2em" }}
+          >
+            petravajs@gmail.com
+          </a>
         </div>
 
         <div style={{ textAlign: "right" }}>
@@ -1368,7 +1375,7 @@ function Footer() {
 // ─── Intro Overlay ───────────────────────────────────────────────────────────
 
 function IntroOverlay({ onDone }: { onDone: () => void }) {
-  const [phase, setPhase] = useState<"in" | "hold" | "out">("in");
+  const [phase, setPhase] = useState<"in" | "out">("in");
 
   useEffect(() => {
     // Phase 1: elements fade in (handled by CSS animations)
@@ -1390,168 +1397,118 @@ function IntroOverlay({ onDone }: { onDone: () => void }) {
         zIndex: 9999,
         backgroundColor: "#FAF8F5",
         display: "flex",
-        flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
         opacity: phase === "out" ? 0 : 1,
         transition: phase === "out" ? "opacity 1.1s cubic-bezier(0.4,0,0.2,1)" : "none",
         pointerEvents: phase === "out" ? "none" : "all",
-        overflow: "hidden",
+        overflow: "auto",
       }}
     >
-      {/* === DESKTOP: photo right half, text left === */}
-      <div className="intro-desktop-layout" style={{
-        position: "absolute",
-        inset: 0,
-        display: "flex",
-      }}>
-        {/* Left gradient overlay */}
-        <div style={{
-          flex: "0 0 50%",
-          background: "linear-gradient(to right, #FAF8F5 55%, rgba(250,248,245,0) 100%)",
-          zIndex: 1,
-          pointerEvents: "none",
-        }} />
-        {/* Right: photo */}
-        <div style={{
-          flex: "0 0 55%",
-          marginLeft: "-5%",
-          position: "relative",
-          overflow: "hidden",
-        }}>
+      <div className="intro-layout">
+        <div className="intro-content">
+          <h1>Petra Vajs</h1>
+          <p>Psihoterapija in svetovanje</p>
           <img
-            src="/manus-storage/petra-foto1_8bb583df.jpg"
-            alt=""
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: "40% 10%",
-              animation: "introPhotoIn 1.4s cubic-bezier(0.22,1,0.36,1) 0.1s both",
-            }}
-          />
-        </div>
-      </div>
-
-      {/* === MOBILE: photo top half, text bottom === */}
-      <div className="intro-mobile-layout" style={{ display: "none", position: "absolute", inset: 0, flexDirection: "column" }}>
-        {/* Top: photo */}
-        <div style={{ flex: "0 0 55%", position: "relative", overflow: "hidden" }}>
-          <img
-            src="/manus-storage/petra-foto1_8bb583df.jpg"
-            alt=""
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: "center 8%",
-              animation: "introPhotoIn 1.4s cubic-bezier(0.22,1,0.36,1) 0.1s both",
-            }}
-          />
-          {/* Bottom fade on photo */}
-          <div style={{
-            position: "absolute",
-            bottom: 0,
-            left: 0,
-            right: 0,
-            height: "35%",
-            background: "linear-gradient(to bottom, rgba(250,248,245,0) 0%, #FAF8F5 100%)",
-            pointerEvents: "none",
-          }} />
-        </div>
-        {/* Bottom: warm bg for text */}
-        <div style={{ flex: "1", backgroundColor: "#FAF8F5" }} />
-      </div>
-
-      {/* Content — desktop: left aligned; mobile: centered bottom */}
-      <div
-        className="intro-content"
-        style={{
-          position: "relative",
-          zIndex: 2,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-start",
-          textAlign: "left",
-          padding: "0 4rem",
-          width: "100%",
-          maxWidth: "520px",
-          alignSelf: "center",
-        }}
-      >
-        {/* Name */}
-        <h1 style={{
-          fontFamily: "'Gadugi', 'Trebuchet MS', serif",
-          fontSize: "clamp(3.2rem, 9vw, 7.5rem)",
-          color: "#3D5240",
-          fontWeight: 300,
-          letterSpacing: "-0.02em",
-          lineHeight: 1,
-          margin: 0,
-          animation: "introFadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.3s both",
-        }}>
-          Petra Vajs
-        </h1>
-
-        {/* Subtitle */}
-        <p style={{
-          fontFamily: "'Gadugi', 'Trebuchet MS', sans-serif",
-          fontSize: "clamp(0.7rem, 1.8vw, 0.88rem)",
-          letterSpacing: "0.3em",
-          textTransform: "uppercase",
-          color: "#6B7B6B",
-          marginTop: "1.1rem",
-          marginBottom: "2.5rem",
-          animation: "introFadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.65s both",
-        }}>
-          Psihoterapija in svetovanje
-        </p>
-
-        {/* Signature */}
-        <img
-         src="/manus-storage/petra-podpis-clean_7d23772d.png"
+            className="intro-signature"
+            src="/manus-storage/petra-podpis-clean_7d23772d.png"
             alt="Petra Vajs — podpis"
-            style={{
-              height: "clamp(80px, 18vw, 180px)",
-              opacity: 0,
-              animation: "introFadeUp 1s cubic-bezier(0.22,1,0.36,1) 1.0s both",
-            }}
+            width={1494}
+            height={1052}
+          />
+        </div>
+
+        <img
+          className="intro-portrait"
+          src="/manus-storage/petra-uvod-s-knjigami.jpg"
+          alt="Petra Vajs ob knjigah"
+          width={427}
+          height={640}
         />
       </div>
 
       <style>{`
+        .intro-layout {
+          --intro-portrait-height: 100dvh;
+          --intro-portrait-width: calc(var(--intro-portrait-height) * 427 / 640);
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(min(57%, var(--intro-portrait-width)), 1fr);
+          align-items: center;
+          justify-items: center;
+          gap: clamp(1.5rem, 5vw, 5rem);
+          width: min(100%, 1440px);
+          padding-inline: clamp(1rem, 5vw, 4rem);
+        }
+        .intro-content {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          min-width: 0;
+        }
+        .intro-content h1 {
+          font-family: 'Gadugi', 'Trebuchet MS', serif;
+          font-size: clamp(2rem, 6.4vw, 6.25rem);
+          font-weight: 300;
+          letter-spacing: -0.02em;
+          line-height: 1;
+          color: #3D5240;
+          white-space: nowrap;
+          margin: 0;
+          animation: introFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+        }
+        .intro-content p {
+          font-size: clamp(0.65rem, 1.4vw, 0.88rem);
+          letter-spacing: 0.24em;
+          text-transform: uppercase;
+          text-align: center;
+          color: #6B7B6B;
+          margin: 1rem 0 0;
+          animation: introFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
+        }
+        .intro-signature {
+          height: clamp(3.75rem, 15dvh, 10rem);
+          width: auto;
+          max-width: 100%;
+          margin-top: clamp(0.75rem, 3dvh, 2rem);
+          animation: introFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 1s both;
+        }
+        .intro-portrait {
+          display: block;
+          width: min(100%, var(--intro-portrait-width));
+          height: auto;
+          object-fit: contain;
+          mask-image: linear-gradient(to right, #000 84%, transparent);
+          animation: introPhotoIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+        }
         @keyframes introFadeUp {
           from { opacity: 0; transform: translateY(20px); }
           to   { opacity: 1; transform: translateY(0); }
         }
         @keyframes introPhotoIn {
-          from { opacity: 0; transform: scale(1.06); }
-          to   { opacity: 1; transform: scale(1); }
+          from { opacity: 0; }
+          to   { opacity: 1; }
         }
-        /* Desktop: show desktop layout, hide mobile */
-        .intro-desktop-layout { display: flex !important; }
-        .intro-mobile-layout  { display: none !important; }
-        /* Mobile: flip */
-        @media (max-width: 768px) {
-          .intro-desktop-layout { display: none !important; }
-          .intro-mobile-layout  { display: flex !important; }
-          .intro-content {
-            position: absolute !important;
-            bottom: 0 !important;
-            left: 0 !important;
-            right: 0 !important;
-            align-self: auto !important;
-            max-width: 100% !important;
-            padding: 2rem 2rem 3rem !important;
-            align-items: center !important;
-            text-align: center !important;
-            background: transparent !important;
+        @media (max-width: 768px) and (orientation: portrait), (max-width: 540px) {
+          .intro-layout {
+            --intro-portrait-height: 64dvh;
+            grid-template-columns: minmax(0, 1fr);
+            gap: clamp(0.8rem, 3dvh, 2rem);
+            padding-block: min(3dvh, 2rem);
+          }
+          .intro-portrait {
+            grid-row: 1;
+            border-radius: 2px;
+            mask-image: none;
+          }
+          .intro-content h1 {
+            font-size: clamp(2rem, 9.5vw, 4.25rem);
+          }
+          .intro-content p {
+            margin-top: clamp(0.45rem, 1.5dvh, 0.9rem);
+          }
+          .intro-signature {
+            height: clamp(2.75rem, 12dvh, 6.75rem);
+            margin-top: clamp(0.5rem, 2dvh, 1.25rem);
           }
         }
       `}</style>
@@ -1564,6 +1521,8 @@ function IntroOverlay({ onDone }: { onDone: () => void }) {
 export default function Home() {
   const [showIntro, setShowIntro] = useState(true);
   const [siteVisible, setSiteVisible] = useState(false);
+  const bookingDialog = useRef<HTMLDialogElement>(null);
+  const openBooking = () => bookingDialog.current?.showModal();
 
   const handleIntroDone = () => {
     setShowIntro(false);
@@ -1579,7 +1538,7 @@ export default function Home() {
           transition: "opacity 0.8s cubic-bezier(0.4,0,0.2,1) 0.1s",
         }}
       >
-        <Navigation />
+        <Navigation onBooking={openBooking} />
         <PoslanstvoSection />
         <KomuSection />
         <IntegrativnaSection />
@@ -1587,8 +1546,10 @@ export default function Home() {
         <KakoPotekaSection />
         <CenikSection />
         <FAQSection />
-        <KontaktSection />
+        <KnjigeSection />
+        <KontaktSection onBooking={openBooking} />
         <Footer />
+        <BookingDialog dialogRef={bookingDialog} />
       </div>
     </div>
   );

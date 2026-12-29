@@ -6,6 +6,8 @@ import handler from "../api/contact";
 
 const input = {
   ime: "Test visitor",
+  telefon: "+38640000000",
+  soglasje: true as const,
   email: "visitor@example.com",
   sporocilo: "Test inquiry",
   requestId: "5c87d271-86d5-4e51-9a9d-bd6043602a42",
@@ -100,6 +102,8 @@ describe("Inquiry delivery", () => {
   });
   it("validates empty, invalid and oversized inputs and rejects header injection", async () => {
     for (const body of [
+      { ...input, soglasje: false },
+      { ...input, telefon: "" },
       null,
       "invalid",
       { ...input, ime: "   " },
