@@ -1,4 +1,5 @@
 import "dotenv/config";
+import contactHandler from "../../api/contact";
 import express from "express";
 import { createServer } from "http";
 import net from "net";
@@ -31,6 +32,7 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
 async function startServer() {
   const app = express();
   const server = createServer(app);
+  app.all("/api/contact", express.json({ limit: "20kb" }), contactHandler);
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));

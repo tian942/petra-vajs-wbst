@@ -17,6 +17,7 @@
  */
 
 import { useState, useEffect, useRef } from "react";
+import { InquiryForm } from "@/components/InquiryForm";
 
 // ─── Navigation ──────────────────────────────────────────────────────────────
 
@@ -1271,10 +1272,10 @@ function KontaktSection() {
             <div>
               <p className="section-label" style={{ marginBottom: "0.3rem" }}>E-naslov</p>
               <a
-                href="mailto:ambulanta@sigmund-freud.si"
+                href="mailto:petravajs@gmail.com"
                 style={{ color: "#3D5240", textDecoration: "none", lineHeight: 1.7 }}
               >
-                ambulanta@sigmund-freud.si
+                petravajs@gmail.com
               </a>
             </div>
 
@@ -1290,31 +1291,7 @@ function KontaktSection() {
           </div>
         </div>
 
-        {/* Right: Booking */}
-        <div>
-          <div
-            style={{
-              backgroundColor: "#EDE4D9",
-              padding: "3rem",
-              borderRadius: "2px",
-              textAlign: "center",
-            }}
-          >
-            <p style={{ color: "#3A3A3A", lineHeight: 1.9, marginBottom: "2rem" }}>
-              Za naročilo na termin me kontaktirajte preko spletne strani
-              Sigmund Freud Inštituta.
-            </p>
-            <a
-              href="https://sigmund-freud.si/specializanti-pod-supervizijo/petra-vajs"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-sage"
-              style={{ display: "inline-block", textDecoration: "none" }}
-            >
-              NAROČI SE
-            </a>
-          </div>
-        </div>
+        <InquiryForm />
       </div>
 
       <style>{`
